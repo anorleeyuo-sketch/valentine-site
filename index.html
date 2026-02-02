@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noor Valentine</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap');
+  body { margin:0; font-family: 'Patrick Hand', cursive; text-align:center; background:#fff; overflow-x:hidden;}
+  .page { display:none; padding:30px; min-height:100vh; box-sizing:border-box; position:relative; }
+  .active { display:block; }
+  .button { padding:15px 30px; margin:10px; font-size:20px; border:none; border-radius:10px; cursor:pointer; }
+  .yes { background:#ff6699; color:#fff; }
+  .no { background:#ccc; color:#000; }
+  .message-card { background:yellow; border:3px dashed red; padding:30px; border-radius:15px; display:inline-block; margin-top:30px; max-width:90%; }
+  .qr img { width:150px; margin-top:20px; cursor:pointer; }
+  .page4 { background:#111; color:#fff; height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; overflow:hidden;}
+  .heart, .star { position:absolute; font-size:25px; animation: float 4s infinite; }
+  .hamster { position:absolute; bottom:20px; right:20px; width:100px; }
+  .heart1 { left:20%; animation-delay:0s; }
+  .heart2 { left:50%; animation-delay:1s; }
+  .heart3 { left:80%; animation-delay:2s; }
+  .star1 { top:10%; left:30%; animation-delay:0s; }
+  .star2 { top:20%; left:70%; animation-delay:1.5s; }
+  @keyframes float { 0%{transform:translateY(0)}50%{transform:translateY(-20px)}100%{transform:translateY(0)} }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+  <h1>Noor, will you be my Valentine? </h1>
+  <button class="button yes" onclick="showPage('page2')">Yes </button>
+  <button class="button no" onclick="showPage('page1')">No</button>
+  <img src="https://i.ibb.co/3fm0VvS/cute-hamster.png" alt="Hamster" class="hamster">
+  <div class="heart heart1"></div>
+  <div class="heart heart2"></div>
+  <div class="heart heart3"></div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+  <h1 onclick="showPage('page3')">Look at your gift </h1>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+  <div class="message-card">
+    <p>I know you don’t like big gestures or complicated things,<br>
+    but you truly deserve this — and more.<br>
+    Happy Valentine’s Day </p>
+  </div>
+  <p>Open this when you’re ready </p>
+  <div class="qr">
+    <a href="https://get-qr.com/XGeh98" target="_blank">
+      <img src="https://get-qr.com/XGeh98" alt="QR Code">
+    </a>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div id="page4" class="page page4">
+  <div class="heart"></div>
+  <div class="heart"></div>
+  <div class="heart"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <h1>I love you </h1>
+</div>
+
+<script>
+function showPage(pageId){
+  const pages = document.querySelectorAll('.page');
+  pages.forEach(p=>p.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+}
+</script>
+
+</body>
+</html>
